@@ -156,40 +156,15 @@ adapt its `vectorFile` (or `shapefile`) entry to run a parameter set on your own
 
 # HPC Deployment
 The [runner script](prod/hpc/run-sympolis.sh) installs and runs the workflow on a HPC system with
-Slurm and Apptainer, using `toil-cwl-runner`. Download it from the latest release:
-```
+Slurm and Apptainer, using `toil-cwl-runner`. Download it from the latest release and run it on an
+input file, optionally with a preset from [_jobs_](jobs):
+```shell
 curl -fsSLO https://github.com/dfg-sos/sympolis/releases/latest/download/run-sympolis.sh
 chmod +x run-sympolis.sh
-```
-A released script installs the workflow of its release and runs the image of the same version.
-The script in this repository installs the `main` branch and runs the `latest` image instead.
-
-Its first call installs the workflow and Toil into the directory of the script, so place it in a
-directory of its own. `--update` reinstalls them, keeping the outputs and files you added to `jobs`
-and `input`. To upgrade to a newer release, download its script into the same directory and run it
-with `--update`.
-```
-./run-sympolis.sh --update
-```
-A run takes the input file and a preset holding everything else, the partition depth included.
-Without `--preset`, [_default.yml_](jobs/default.yml) is used.
-```
 ./run-sympolis.sh --preset jobs/dbsc200_sweep.yml <File.gpkg>
 ```
-Alternatively, pass a complete job file with `--job`, which is run as is, its input included. Its
-relative paths are resolved against the location of the job file.
-```
-./run-sympolis.sh --job <Job.yml>
-```
-The outputs are written to `output/<Experiment>` next to the script, named after the input file
-and the preset (`<File>_<Preset>`), or after the job file when using `--job`. The script exits with
-the exit status of `toil-cwl-runner`. To run the workflow without the script, see its
-`run_workflow` function for the options passed to `toil-cwl-runner`.
-
-| Option | Effect |
-|---|---|
-| `--profile` | Keeps the logs of every job in `<Experiment>/logs`. The stdout log of each job (`<Step>.stdout_<n>.log`) ends with a `Summary:` line in JSON, holding its parameters, inputs and outputs with their sizes, metrics such as feature counts, and its runtime in seconds |
-| `--image-tag <Tag>` | Runs the workflow steps with `ghcr.io/dfg-sos/sympolis:<Tag>` instead of the image of the script's version, e.g. another release or `edge` for the latest build of `main`. The image is replaced by a cwltool override written to `<Experiment>/overrides.yml` |
+Installation, options, Slurm settings, single-node runs, outputs and profiling are described in
+the [HPC README](prod/hpc/README.md).
 
 # Development
 ### Binaries (C++)

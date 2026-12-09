@@ -7,7 +7,7 @@ $schemas:
 baseCommand: [FishnetVectorFileMerger]
 hints:
   DockerRequirement:
-    dockerPull: ghcr.io/descartesresearch/fishnet-apps:2.3.0
+    dockerPull: ghcr.io/descartesresearch/fishnet-apps:2.4.0
 requirements:
   InlineJavascriptRequirement: {}
   ResourceRequirement:

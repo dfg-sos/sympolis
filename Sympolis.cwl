@@ -22,11 +22,13 @@ inputs:
     secondaryFiles: [^.shx, ^.dbf, ^.prj, ^.cpg?, ^.qpj?]
     format: eo:Shapefile
     eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     doc: "Input file to Sympolis workflow"
   vectorFile:
     type: File?
     format: eo:GeoPackage
     eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     doc: "Input GeoPackage file to Sympolis workflow"
 
   # --- Split, run by FishnetSplit.cwl -------------------------------------------------------------
@@ -131,11 +133,13 @@ outputs:
     type: File
     format: eo:GeoPackage
     eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     outputSource: mergeConcaveHulls/mergedOutput
   multi_polygons:
     type: File
     format: eo:GeoPackage
     eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     outputSource: mergeMultiPolygons/mergedOutput
 steps:
   split:

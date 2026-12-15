@@ -1,9 +1,8 @@
 class: CommandLineTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 cwlVersion: v1.2
 baseCommand: [SympolisPolygonOutline]
 hints:
@@ -18,13 +17,13 @@ inputs:
   vectorFile:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     inputBinding:
       prefix: -i
   mstFile:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     inputBinding:
       prefix: -m
   initialBuffer:
@@ -49,7 +48,7 @@ outputs:
   outlineVectorFile:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     outputBinding:
       glob: "*.gpkg"
     doc: "Output vector file with polygon outlines"

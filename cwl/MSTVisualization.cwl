@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: CommandLineTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 baseCommand: [SympolisMSTVisualization]
 hints:
   DockerRequirement:
@@ -18,7 +17,7 @@ inputs:
     geometryFiles:
         type: File[]
         format: eo:GeoPackage
-        sos:expectedGeometryType: "Polygon"
+        eo:geometryType: "Polygon"
         doc: "Input vector files to visualize the edges of the graph"
         inputBinding:
             prefix: "-i"
@@ -47,6 +46,6 @@ outputs:
     mstVectorFile:
         type: File
         format: eo:GeoPackage
-        sos:expectedGeometryType: "Polygon"
+        eo:geometryType: "Polygon"
         outputBinding:
             glob: $(inputs.outputStem + "_mst.gpkg")

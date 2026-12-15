@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: Workflow
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 requirements:
 - class: SchemaDefRequirement
   types: 
@@ -17,7 +16,7 @@ inputs:
   files: 
     type: File[]
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     doc: "List of vector files to be used for assigning the workload for the clustering"
   mode:
     type:
@@ -52,11 +51,11 @@ inputs:
 outputs:
   clusteredOutput:
     type: File
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     outputSource: clustering/clusteredOutput
   clusterMSTs:
     type: File
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     outputSource: mstVisualization/mstVectorFile
 steps:
     prepare_cluster_workload:
@@ -68,7 +67,7 @@ steps:
                 files: 
                     type: File[]
                     format: eo:GeoPackage
-                    sos:expectedGeometryType: "Polygon"
+                    eo:geometryType: "Polygon"
                     doc: "List of vector files to be used for assigning the workload for the clustering step"
             outputs:
                 clusterWorkload:

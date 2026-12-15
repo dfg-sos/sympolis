@@ -3,7 +3,7 @@ class: CommandLineTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 baseCommand: [FishnetVectorFileMerger]
 hints:
   DockerRequirement:

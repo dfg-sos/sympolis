@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: CommandLineTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 baseCommand: [FishnetVectorFilePreprocessor]
 hints:
   DockerRequirement:
@@ -37,7 +36,7 @@ inputs:
   vectorFile:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     inputBinding:
       prefix: --input
   minArea:
@@ -57,6 +56,6 @@ outputs:
   filteredVectorFile:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     outputBinding:
       glob: "*_filtered.gpkg"  # Gather all files associate with the vector file

@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: CommandLineTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 baseCommand: [SympolisGraphConstruction]
 hints:
   DockerRequirement:
@@ -18,7 +17,7 @@ inputs:
   primaryInput:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     inputBinding:
         prefix: -i
     doc: "Primary input, supplied as vector file object"
@@ -26,7 +25,7 @@ inputs:
     type: File[]
     default: []
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
     inputBinding:
         prefix: -a
     doc: "List of additional input vector files in proximity to the primary input, with their required secondary files (.dbf, .shx, .prj)"

@@ -11,7 +11,7 @@ SLURM_POLLING_WAIT="${SYMPOLIS_POLLING_WAIT:-1}"
 RETRY_COUNT="${SYMPOLIS_RETRY_COUNT:-2}"
 TMPDIR="${TMPDIR:-/tmp}"
 # With --runner cwltool: sos-cwl-runner (cwltool with a run trace), pinned to this release
-CWLTOOL_RUNNER_VERSION="v0.4.2"
+CWLTOOL_RUNNER_VERSION="v0.6.0"
 CWLTOOL_RUNNER_REPOSITORY="https://github.com/dfg-sos/file-format-aware-cwl-runner"
 CWLTOOL_RUNNER_VENV="$WORKFLOW_DIR/runner-$CWLTOOL_RUNNER_VERSION"
 if [ "$VERSION" = "main" ]; then

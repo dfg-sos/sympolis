@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: ExpressionTool
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 requirements:
   - class: SchemaDefRequirement
     types: 
@@ -13,7 +12,7 @@ inputs:
     vectorFiles: 
         type: File[]
         format: eo:GeoPackage
-        sos:expectedGeometryType: "Polygon"
+        eo:geometryType: "Polygon"
     filenamePrefix: string?
 outputs: 
     graph_construction_workload:

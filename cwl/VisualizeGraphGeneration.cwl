@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: Workflow
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 requirements:
 - class: InlineJavascriptRequirement
 - class: StepInputExpressionRequirement
@@ -14,7 +13,7 @@ inputs:
     vectorFile:
         type: File
         format: eo:GeoPackage
-        sos:expectedGeometryType: "Polygon"
+        eo:geometryType: "Polygon"
         doc: "Input GeoPackage, whose settlements carry a FISHNET ID, to visualize the edges of the graph"
     graphConstructionMode:
         type:

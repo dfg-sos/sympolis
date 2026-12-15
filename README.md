@@ -150,6 +150,14 @@ The `format` entry states the format of the input file as a term of the
 [SOS Earth Observation file formats](https://dfg-sos.github.io/ontologies/) vocabulary:
 `eo-formats#GeoPackage` for a `vectorFile`, `eo-formats#Shapefile` for a `shapefile`. The CWL
 runner rejects input files declaring no or a different format.
+The input has to hold polygons in WGS84 (EPSG:4326), and the outputs are written in it as well.
+[_Sympolis.cwl_](Sympolis.cwl) declares this with the `eo:geometryType` and `eo:crs` fields of the
+vocabulary (since eo-formats 2.0.0). `cwltool` and `toil-cwl-runner` check only the declared
+format; [sos-cwl-runner](https://github.com/dfg-sos/file-format-aware-cwl-runner) checks the files
+against these fields when run with `--format-validation fail --format-validation-mode metadata` and
+the SOS File Format Service, rejecting e.g. an input in a projected CRS (such as UTM) before the
+first step runs. Otherwise such an input fails in the graph construction; reproject it first, e.g.
+with `ogr2ogr -t_srs EPSG:4326`.
 Paths in a job file are resolved relative to the job file itself. A job file describes a run
 completely, so command line arguments cannot be added on top of it. Copy one of the job files and
 adapt its `vectorFile` (or `shapefile`) entry to run a parameter set on your own data.

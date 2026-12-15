@@ -2,9 +2,8 @@ cwlVersion: v1.2
 class: Workflow
 $namespaces:
   eo: "https://dfg-sos.github.io/ontologies/eo-formats#"
-  sos: "https://dfg-sos.github.io/ontologies/cwl#"
 $schemas:
-  - https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl
+  - https://dfg-sos.github.io/ontologies/releases/eo-formats/2.0.0/eo-formats.owl
 requirements:
 - class: ScatterFeatureRequirement
 - class: StepInputExpressionRequirement
@@ -22,12 +21,14 @@ inputs:
     type: File?
     secondaryFiles: [^.shx, ^.dbf, ^.prj, ^.cpg?, ^.qpj?]
     format: eo:Shapefile
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     doc: "Input file to Sympolis workflow"
   vectorFile:
     type: File?
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     doc: "Input GeoPackage file to Sympolis workflow"
 
   # --- Split, run by FishnetSplit.cwl -------------------------------------------------------------
@@ -131,12 +132,14 @@ outputs:
   sympolis:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     outputSource: mergeConcaveHulls/mergedOutput
   multi_polygons:
     type: File
     format: eo:GeoPackage
-    sos:expectedGeometryType: "Polygon"
+    eo:geometryType: "Polygon"
+    eo:crs: "EPSG:4326"
     outputSource: mergeMultiPolygons/mergedOutput
 steps:
   split:
